@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="robots" content="noindex">
+<title>水圳遊程｜瑠公藍飄帶</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173f6b'/%3E%3Cpath d='M5 25c6-8 11 3 17-4s10-8 13-5' stroke='%237cc0f5' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.banner{position:relative;color:#fff;background:#173f6b;overflow:hidden}
+.banner .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.42;filter:grayscale(.3)}
+.banner .wrap{position:relative;padding:58px 20px 46px}
+.banner h1{color:#fff;font-size:clamp(28px,4.6vw,44px);margin:8px 0 10px}
+.banner .kicker{color:#f0d79b}
+.banner p{max-width:620px;color:#e3ecf7;font-size:16.5px;margin:0}
+.lang{position:absolute;right:20px;top:18px;display:flex;background:rgba(255,255,255,.14);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#fff;padding:3px 12px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:600}
+.lang button.on{background:#fff;color:var(--blue)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
+.filters button{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:5px 15px;cursor:pointer;font-size:14px;color:var(--ink2)}
+.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.tcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,36,48,.06),0 14px 34px rgba(29,36,48,.14)}
+.tcard .im{position:relative;aspect-ratio:4/3;background:#ddd5c4;overflow:hidden}
+.tcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tcard:hover .im img{transform:scale(1.04)}
+.tcard .im .rib{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tcard .im .rib span{background:rgba(255,255,255,.94);color:var(--blue);font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px}
+.tcard .im .rib span.st{background:var(--seal);color:#fff}
+.tcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.tcard .loc{font-size:12.5px;color:var(--mute)}
+.tcard h3{font-family:var(--sans);font-size:17px;color:var(--ink);line-height:1.45;margin:2px 0 6px}
+.tcard .sub{font-size:13.5px;color:var(--ink2);margin-bottom:10px;line-height:1.55}
+.tcard .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--ink2);margin-bottom:12px}
+.tcard .meta span{display:inline-flex;align-items:center;gap:4px}
+.tcard .pr{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.tcard .pr b{font-size:20px;color:var(--ink)}
+.tcard .pr small{font-size:12px;color:var(--mute)}
+.tcard .pr .new{font-size:12px;color:var(--ok);font-weight:700}
+.why{margin:48px 0 10px}
+.why .card{padding:22px}
+.why h3{font-size:18px;margin-bottom:6px}
+.why p{margin:0;font-size:14.5px;color:var(--ink2)}
+.host{margin:40px 0 60px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(120deg,#fff,#f2f7fc)}
+.host h2{font-size:24px;margin:6px 0 6px}
+.host p{margin:0;color:var(--ink2)}
+@media (max-width:640px){.lang{right:16px;top:12px}.banner .wrap{padding:54px 16px 34px}.host{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="tours.html">
+<div id="site-top"></div>
+<section class="banner"><div class="bg" id="bnBg"></div><div class="wrap">
+  <div class="lang" role="group" aria-label="語言"><button type="button" data-l="zh">中文</button><button type="button" data-l="en">EN</button></div>
+  <div class="kicker" data-i="kick"></div><h1 data-i="h1"></h1><p data-i="lead"></p></div></section>
+<main class="wrap">
+  <div class="filters" id="filters"></div>
+  <div class="grid g3" id="list"></div>
+  <div class="grid g3 why">
+    <div class="card"><h3 data-i="w1t"></h3><p data-i="w1"></p></div>
+    <div class="card"><h3 data-i="w2t"></h3><p data-i="w2"></p></div>
+    <div class="card"><h3 data-i="w3t"></h3><p data-i="w3"></p></div>
+  </div>
+  <div class="card host"><div><div class="kicker" data-i="hk"></div><h2 data-i="ht"></h2><p data-i="hp"></p></div><button class="btn" type="button" id="hostBtn" data-i="hb"></button></div>
+</main>
+<div class="modal" id="hostModal" hidden><div class="box"><h3 data-i="hmT"></h3><p class="muted" data-i="hmD"></p><button class="btn" type="button" data-close data-i="ok"></button></div></div>
+<div id="site-foot"></div>
+<script src="data/tours.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), esc=SITE.esc, T=window.TOURS||[];
+const I18N={
+ zh:{kick:'瑠公藍飄帶．文化路徑',h1:'走進大臺北僅存的水圳記憶',lead:'由在地文史導覽員帶路，沿著兩百多年前郭錫瑠開鑿的水路，看見城市底下仍在流動的歷史。',
+   all:'全部',walk:'步行',bike:'單車',half:'半日',stamp:'可集章',from:'起',demo:'示範價格',fresh:'新推出',per:'每人',
+   w1t:'只有這裡看得到',w1:'臺北的水圳多已加蓋成道路，每條路線都帶你到僅存的露明段、石硿與古碑。',w2t:'老照片對照現場',w2:'導覽員隨身帶著老照片與古地圖，站在同一個角度，看見七十年前的樣子。',w3t:'小團、慢走',w3:'每團人數有限，步調輕鬆，適合親子、學校與外國旅客。',
+   hk:'文史工作者招募',ht:'你也有一條水路想帶大家走？',hp:'歡迎文史工作者、社區導覽員與教師登錄課程與導覽，經瑠公管理處審核後上架。',hb:'登錄課程（即將開放）',hmT:'即將開放',hmD:'課程登錄功能規劃中，正式開放後將公告於本站。',ok:'知道了'},
+ en:{kick:'LIUGONG BLUE RIBBON · HERITAGE ROUTES',h1:'Walk the last living memories of Taipei\'s irrigation canals',lead:'Local heritage guides lead you along the 18th-century Liugong Canal and show you the history still flowing beneath the city.',
+   all:'All',walk:'Walking',bike:'Cycling',half:'Half day',stamp:'Stamp rally',from:'from',demo:'Sample price',fresh:'New',per:'per person',
+   w1t:'Only here',w1:'Most of Taipei\'s canals now lie under roads. Each route takes you to the few open channels, rock tunnels and old steles that remain.',w2t:'Then and now',w2:'Guides carry archival photos and historic maps so you can stand where the camera stood decades ago.',w3t:'Small groups, slow pace',w3:'Limited group sizes and an easy pace—great for families, schools and international visitors.',
+   hk:'For local historians',ht:'Have a waterway story to share?',hp:'Heritage workers, community guides and teachers are welcome to list courses and tours, subject to review by the Liugong Management Office.',hb:'List a course (coming soon)',hmT:'Coming soon',hmD:'Course listing is being planned and will be announced on this site.',ok:'OK'}
+};
+let lang=(new URLSearchParams(location.search).get('lang'))||SITE.store.get('lgbr.lang','zh'); if(!I18N[lang]) lang='zh';
+let filt='all';
+const L_=k=>I18N[lang][k]||k;
+const t=o=>o==null?'':(typeof o==='string'?o:(o[lang]||o.zh));
+function apply(){
+  document.documentElement.lang=lang==='en'?'en':'zh-Hant';
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=L_(el.dataset.i));
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  const F=[['all',L_('all')],['walk',L_('walk')],['bike',L_('bike')],['half',L_('half')],['stamp',L_('stamp')]];
+  $('#filters').innerHTML=F.map(([k,v])=>'<button type="button" data-f="'+k+'"'+(k===filt?' class="on"':'')+'>'+v+'</button>').join('');
+  const arr=T.filter(x=>filt==='all'||(filt==='stamp'?x.stamp:(filt==='half'?x.half:x.mode===filt)));
+  $('#list').innerHTML=arr.map(x=>'<a class="card tcard" href="tour.html?id='+encodeURIComponent(x.id)+(lang==='en'?'&lang=en':'')+'">'+
+    '<div class="im"><img loading="lazy" src="'+esc(x.cover)+'" alt="'+esc(t(x.title))+'"><div class="rib">'+(x.tags||[]).map(g=>'<span>'+esc(t(g))+'</span>').join('')+(x.stamp?'<span class="st">'+L_('stamp')+'</span>':'')+'</div></div>'+
+    '<div class="bd"><div class="loc">'+esc(t(x.area))+'</div><h3>'+esc(t(x.title))+'</h3><div class="sub">'+esc(t(x.sub))+'</div>'+
+    '<div class="meta"><span>⏱ '+esc(t(x.dur))+'</span><span>'+(x.mode==='bike'?'🚲 ':'🚶 ')+L_(x.mode==='bike'?'bike':'walk')+'</span><span>🗣 '+esc((x.langs||[]).join(' / '))+'</span></div>'+
+    '<div class="pr"><div><small>'+L_('per')+'</small><br><b>NT$ '+x.price.toLocaleString()+'</b> <small>'+L_('from')+'</small></div><div style="text-align:right"><span class="new">'+L_('fresh')+'</span><br><small>'+L_('demo')+'</small></div></div></div></a>').join('');
+  $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{ filt=b.dataset.f; apply(); });
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.l; SITE.store.set('lgbr.lang',lang); apply(); });
+if(T[0]) $('#bnBg').style.backgroundImage='url("'+T[0].cover+'")';
+$('#hostBtn').onclick=()=>{ $('#hostModal').hidden=false; };
+$('#hostModal').addEventListener('click',e=>{ if(e.target.id==='hostModal'||e.target.closest('[data-close]')) $('#hostModal').hidden=true; });
+apply();
+})();
+</script>
+</body>
+</html>

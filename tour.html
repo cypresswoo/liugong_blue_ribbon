@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="robots" content="noindex">
+<title>水圳遊程｜瑠公藍飄帶</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173f6b'/%3E%3Cpath d='M5 25c6-8 11 3 17-4s10-8 13-5' stroke='%237cc0f5' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.crumb{font-size:13px;color:var(--mute);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.crumb a{color:var(--mute);text-decoration:none}
+.lang{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px}
+.lang button{border:0;background:none;padding:2px 11px;border-radius:99px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.lang button.on{background:var(--blue);color:#fff}
+h1.tt{font-family:var(--sans);font-size:clamp(22px,3.2vw,30px);color:var(--ink);line-height:1.4;margin:4px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:420px;border-radius:16px;overflow:hidden;margin-bottom:26px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#ddd5c4;cursor:zoom-in}
+.gal figure:first-child{grid-row:1 / span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 6px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));line-height:1.4}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.facts b{display:block;font-size:15px;color:var(--ink)}
+.blk{margin-bottom:30px}
+.blk h2{font-size:21px;margin-bottom:12px;padding-left:12px;border-left:4px solid var(--ribbon)}
+.hl{margin:0;padding:0;list-style:none}
+.hl li{position:relative;padding-left:26px;margin-bottom:8px}
+.hl li::before{content:"";position:absolute;left:4px;top:.72em;width:10px;height:10px;border-radius:50%;background:var(--ribbon);box-shadow:0 0 0 3px var(--sky)}
+.tl{position:relative;margin-left:8px}
+.tl .it{position:relative;padding:0 0 22px 30px;border-left:2px dashed #c6d8ec}
+.tl .it:last-child{border-left-color:transparent;padding-bottom:0}
+.tl .it::before{content:attr(data-n);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:700 13px/26px var(--sans);text-align:center}
+.tl h3{font-family:var(--sans);font-size:16.5px;color:var(--ink);margin:0 0 2px}
+.tl .mn{font-size:12.5px;color:var(--mute)}
+.tl p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
+.tl .sv{font-size:13px}
+#tmap{height:320px;border-radius:14px;border:1px solid var(--line);margin-top:6px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inc ul{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2)}
+.inc h3{font-family:var(--sans);font-size:15px;color:var(--ink);margin-bottom:4px}
+.book{position:sticky;top:84px;padding:20px}
+.book .pr{display:flex;align-items:baseline;gap:6px}
+.book .pr b{font-size:28px;color:var(--ink)}
+.book label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 4px;font-weight:600}
+.book input[type=date]{width:100%;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font:inherit;background:#fff}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line2);border-radius:10px;padding:4px 6px 4px 12px;background:#fff}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.total{display:flex;justify-content:space-between;margin:16px 0 12px;font-size:15px}
+.total b{font-size:18px}
+.book .btn{width:100%}
+.book .tiny{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.6}
+.mbar{display:none}
+.lb{position:fixed;inset:0;background:rgba(10,14,20,.88);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:10px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:80vh;object-fit:contain}
+.lb p{color:#cdd6e3;font-size:13px;text-align:center;max-width:720px;margin:0}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.book{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .mbar b{font-size:20px}
+  body{padding-bottom:76px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.gal{grid-template-columns:1fr;grid-template-rows:1fr;height:250px}.gal figure:not(:first-child){display:none}.inc{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="tours.html">
+<div id="site-top"></div>
+<main class="wrap" id="main"></main>
+<div class="mbar" id="mbar"></div>
+<div class="modal" id="bookModal" hidden><div class="box"><h3 id="bmT"></h3><p class="muted" id="bmD"></p><button class="btn" type="button" data-close>OK</button></div></div>
+<div class="lb" id="lb" hidden><img alt=""><p></p></div>
+<div id="site-foot"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data/canals.js"></script>
+<script src="data/tours.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), esc=SITE.esc, T=window.TOURS||[];
+const q=new URLSearchParams(location.search);
+const x=T.find(r=>r.id===q.get('id'))||T[0];
+let lang=q.get('lang')||SITE.store.get('lgbr.lang','zh'); if(lang!=='en') lang='zh';
+let n=2, map=null;
+const U={zh:{home:'水圳遊程',dur:'時長',mode:'方式',walk:'步行',bike:'單車',lang:'導覽語言',grp:'人數',hl:'行程亮點',plan:'行程內容',inc:'費用包含',exc:'費用不含',meet:'集合地點',notes:'注意事項',from:'起',per:'每人',date:'選擇日期',ppl:'人數',total:'合計',book:'立即預訂',demo:'示範價格，尚未開放預訂',bmT:'示範版尚未開放預訂',bmD:'正式上線後可線上預訂並付款，或由瑠公管理處受理團體預約。',sv:'看街景',stamp:'本行程經過藍飄帶集章站，可順路蓋章',min:'分鐘',ph:'照片'},
+         en:{home:'Heritage routes',dur:'Duration',mode:'Mode',walk:'Walking',bike:'Cycling',lang:'Languages',grp:'Group size',hl:'Highlights',plan:'Itinerary',inc:'Included',exc:'Not included',meet:'Meeting point',notes:'Good to know',from:'from',per:'per person',date:'Select date',ppl:'Guests',total:'Total',book:'Book now',demo:'Sample price · booking not yet open',bmT:'Booking not yet available',bmD:'Online booking and payment will open at launch. Group bookings will be handled by the Liugong Management Office.',sv:'Street View',stamp:'Passes Blue Ribbon stamp stations',min:'min',ph:'Photo'}};
+const u=k=>U[lang][k];
+const t=o=>o==null?'':(typeof o==='string'?o:(o[lang]||o.zh));
+function render(){
+  document.documentElement.lang=lang==='en'?'en':'zh-Hant';
+  document.title=t(x.title)+'｜瑠公藍飄帶';
+  const gal=(x.gallery||[]).slice(0,3);
+  $('#main').innerHTML=
+   '<div class="crumb"><span><a href="tours.html'+(lang==='en'?'?lang=en':'')+'">'+u('home')+'</a> ／ '+esc(t(x.area))+'</span><div class="lang"><button type="button" data-l="zh"'+(lang==='zh'?' class="on"':'')+'>中文</button><button type="button" data-l="en"'+(lang==='en'?' class="on"':'')+'>EN</button></div></div>'+
+   '<h1 class="tt">'+esc(t(x.title))+'</h1><div class="tags">'+(x.tags||[]).map(g=>'<span class="tag">'+esc(t(g))+'</span>').join('')+(x.stamp?'<span class="tag seal">'+u('stamp')+'</span>':'')+'</div>'+
+   '<div class="gal">'+gal.map((g,i)=>'<figure data-g="'+i+'"><img src="'+esc(g.src)+'" alt="'+esc(t(g.cap))+'"'+(g.pos?' style="object-position:'+esc(g.pos)+'"':'')+'><figcaption>'+esc(t(g.cap))+(g.credit?'．'+esc(g.credit):'')+'</figcaption></figure>').join('')+'</div>'+
+   '<div class="cols"><div>'+
+     '<div class="facts"><div>'+u('dur')+'<b>'+esc(t(x.dur))+'</b></div><div>'+u('mode')+'<b>'+u(x.mode==='bike'?'bike':'walk')+'</b></div><div>'+u('lang')+'<b>'+esc((x.langs||[]).join(' / '))+'</b></div><div>'+u('grp')+'<b>'+esc(t(x.group))+'</b></div></div>'+
+     '<p class="lead" style="margin-top:0">'+esc(t(x.intro))+'</p>'+
+     '<div class="blk"><h2>'+u('hl')+'</h2><ul class="hl">'+(t(x.highlights)||[]).map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul></div>'+
+     '<div class="blk"><h2>'+u('plan')+'</h2><div class="tl">'+(x.stops||[]).map((s,i)=>'<div class="it" data-n="'+(i+1)+'"><h3>'+esc(t(s.name))+'</h3><div class="mn">'+(s.min?s.min+' '+u('min'):'')+(s.lat?'．<a class="sv" href="'+SITE.sv(s.lat,s.lng)+'" target="_blank" rel="noopener">'+u('sv')+'</a>':'')+'</div><p>'+esc(t(s.text))+'</p></div>').join('')+'</div><div id="tmap"></div></div>'+
+     '<div class="blk inc"><div><h3>✓ '+u('inc')+'</h3><ul>'+(t(x.includes)||[]).map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul></div><div><h3>✕ '+u('exc')+'</h3><ul>'+(t(x.excludes)||[]).map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul></div></div>'+
+     '<div class="blk"><h2>'+u('meet')+'</h2><p style="margin:0">'+esc(t(x.meet.name))+'</p><p class="muted" style="margin:2px 0 0;font-size:14px">'+esc(t(x.meet.note))+'　<a href="'+SITE.nav(x.meet.lat,x.meet.lng)+'" target="_blank" rel="noopener">Google Maps</a></p></div>'+
+     '<div class="blk"><h2>'+u('notes')+'</h2><ul class="hl">'+(t(x.notes)||[]).map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>'+
+       (x.sources&&x.sources.length?'<p class="muted" style="font-size:12.5px;margin-top:14px">'+(lang==='en'?'References: ':'內容參考：')+x.sources.map(s=>'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>').join('、')+'</p>':'')+'</div>'+
+   '</div><aside class="card book"><small class="muted">'+u('per')+'</small><div class="pr"><b>NT$ '+x.price.toLocaleString()+'</b><span class="muted">'+u('from')+'</span></div>'+
+     '<label for="d">'+u('date')+'</label><input type="date" id="d">'+
+     '<label>'+u('ppl')+'</label><div class="stepper"><span id="nn">'+n+'</span><span><button type="button" data-s="-1" aria-label="-">−</button> <button type="button" data-s="1" aria-label="+">＋</button></span></div>'+
+     '<div class="total"><span>'+u('total')+'</span><b id="tot"></b></div><button class="btn" type="button" data-book>'+u('book')+'</button><div class="tiny">'+u('demo')+'</div></aside></div>';
+  $('#mbar').innerHTML='<div><small class="muted">'+u('per')+'</small><br><b>NT$ '+x.price.toLocaleString()+'</b> <small class="muted">'+u('from')+'</small></div><button class="btn" type="button" data-book>'+u('book')+'</button>';
+  const d=new Date(Date.now()+7*864e5); $('#d').value=d.toISOString().slice(0,10); $('#d').min=new Date().toISOString().slice(0,10);
+  tot();
+  document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{ n=Math.max(1,Math.min(12,n+ +b.dataset.s)); $('#nn').textContent=n; tot(); });
+  document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{ $('#bmT').textContent=u('bmT'); $('#bmD').textContent=u('bmD'); $('#bookModal').hidden=false; });
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.l; SITE.store.set('lgbr.lang',lang); render(); });
+  document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{ const g=gal[+f.dataset.g]; const lb=$('#lb'); lb.querySelector('img').src=g.src; lb.querySelector('p').textContent=t(g.cap)+(g.credit?'．'+g.credit:''); lb.hidden=false; });
+  drawMap();
+}
+function tot(){ $('#tot').textContent='NT$ '+(x.price*n).toLocaleString(); }
+function drawMap(){
+  if(map){ map.remove(); map=null; }
+  map=L.map('tmap',{scrollWheelZoom:false});
+  L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,attribution:'國土測繪中心'}).addTo(map);
+  const rc=L.canvas({padding:.3});
+  (window.CANALS?CANALS.features:[]).forEach(f=>{ if(f.geometry.type==='LineString') L.polyline(f.geometry.coordinates.map(c=>[c[1],c[0]]),{renderer:rc,color:'#3d8fd6',weight:f.properties.w>=3?3:1.6,opacity:.5,interactive:false}).addTo(map); });
+  const pts=(x.stops||[]).filter(s=>s.lat).map(s=>[s.lat,s.lng]);
+  if(pts.length>1) L.polyline(pts,{color:'#173f6b',weight:3,dashArray:'6 6'}).addTo(map);
+  (x.stops||[]).filter(s=>s.lat).forEach((s,i)=>L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:'<div style="width:26px;height:26px;border-radius:50%;background:#173f6b;color:#fff;border:2px solid #fff;font:700 13px/22px sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.3)">'+(i+1)+'</div>'})}).addTo(map).bindPopup(esc(t(s.name))));
+  const fit=()=>{ map.invalidateSize(); if(pts.length) map.fitBounds(L.latLngBounds(pts).pad(.2)); else map.setView([25.03,121.54],13); };
+  fit(); setTimeout(fit,400);
+}
+$('#bookModal').addEventListener('click',e=>{ if(e.target.id==='bookModal'||e.target.closest('[data-close]')) $('#bookModal').hidden=true; });
+$('#lb').onclick=()=>{ $('#lb').hidden=true; };
+render();
+})();
+</script>
+</body>
+</html>

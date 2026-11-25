@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="robots" content="noindex">
+<title>藍飄帶集章｜瑠公藍飄帶</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173f6b'/%3E%3Cpath d='M5 25c6-8 11 3 17-4s10-8 13-5' stroke='%237cc0f5' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{padding:34px 0 10px}
+.hero h1{font-size:clamp(26px,4vw,36px);margin:6px 0 6px}
+.book{margin:22px 0 8px;padding:22px 20px 18px;background:#fffdf8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);position:relative;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(61,143,214,.07) 31px 32px)}
+.book-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.book-h b{font-family:var(--serif);color:var(--blue);font-size:18px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.prog .bar{width:120px;height:8px;border-radius:9px;background:var(--paper2);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ribbon),var(--blue));border-radius:9px;transition:width .6s}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,190px));gap:14px 48px;justify-content:center}
+.slot{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.slot.empty{border:2px dashed var(--line2);color:var(--mute);flex-direction:column;font-size:13px;text-align:center;line-height:1.4}
+.slot.empty b{font-family:var(--serif);font-size:26px;color:var(--line2)}
+.slot .stamp-svg{width:100%;height:100%}
+.slot.new .stamp-svg{animation:press .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes press{0%{transform:scale(1.7) rotate(-14deg);opacity:0}55%{transform:scale(.94) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.mode{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 6px;cursor:pointer;user-select:none}
+.mode input{appearance:none;width:36px;height:20px;border-radius:20px;background:var(--line2);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.mode input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.mode input:checked{background:var(--gold)}.mode input:checked::after{left:18px}
+.demo-note{font-size:13px;color:#7d5e22;background:#f8f1e1;border:1px solid #ead9b3;border-radius:10px;padding:7px 12px;margin-top:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start;margin-top:22px}
+.st{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:18px;align-items:start}
+.st + .st{border-top:1px solid var(--line)}
+.st .mini{width:88px;height:88px}
+.st .mini .stamp-svg{width:100%;height:100%}
+.st .mini.off{filter:grayscale(1);opacity:.28}
+.st h3{font-size:19px}
+.st .en{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.st p{margin:6px 0 8px;font-size:14.5px;color:var(--ink2)}
+.st .dist{font-size:13px;color:var(--ink2);margin-bottom:8px}
+.st .dist b{color:var(--blue)}
+.st .acts{display:flex;flex-wrap:wrap;gap:8px}
+.st.done{background:linear-gradient(90deg,rgba(61,143,214,.06),transparent)}
+.st .got{font-size:13px;color:var(--ok);font-weight:600}
+#mapbox{height:440px;border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow);position:sticky;top:84px}
+.leaflet-container{font:inherit}
+.reward{margin:34px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden}
+.reward .art{background:#e9e2d2;display:flex;align-items:center;justify-content:center;padding:28px}
+.frame{background:#fff;padding:14px 14px 30px;box-shadow:0 14px 30px rgba(40,30,10,.25);transform:rotate(-1.5deg);position:relative;max-width:360px}
+.frame img{width:100%}
+.frame .no{position:absolute;left:14px;bottom:8px;font-family:var(--serif);font-size:11px;color:var(--ink2);letter-spacing:.1em}
+.reward .info{padding:26px 26px 22px}
+.reward.locked .art img{filter:grayscale(1) blur(1.5px);opacity:.6}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:.12em;color:var(--blue);background:var(--sky);border-radius:10px;padding:8px 14px;display:inline-block;margin:6px 0}
+.lockmsg{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:14.5px}
+.tiny{font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.7}
+.pop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(247,244,238,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:20px}
+.pop[hidden]{display:none}
+.pop .in{text-align:center;max-width:340px}
+.pop .big{width:min(240px,62vw);margin:0 auto 14px}
+.pop .big .stamp-svg{width:100%;animation:press .8s cubic-bezier(.2,.9,.3,1.2) both}
+.pop h3{font-size:22px;margin-bottom:4px}
+.ripple{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;border:2px solid var(--ribbon);transform:translate(-50%,-50%);animation:rp 1s ease-out .25s both;pointer-events:none}
+@keyframes rp{from{width:10px;height:10px;opacity:.9}to{width:420px;height:420px;opacity:0}}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}#mapbox{position:relative;top:0;height:300px;order:-1}.reward{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media (max-width:520px){.st{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px 14px}.st .mini{width:64px;height:64px}.slots{gap:8px}.book{padding:18px 14px 14px}}
+</style>
+</head>
+<body data-page="stamps.html" data-credits="紀念品示意畫作：石川欽一郎〈絹本水彩〉（1945 年以前，公有領域，Wikimedia Commons）。">
+<div id="site-top"></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">藍飄帶集章．第一段</div>
+    <h1 id="segTitle">城南三站</h1>
+    <p class="lead" id="segLead"></p>
+    <div class="book">
+      <div class="book-h"><b>我的藍飄帶集章冊</b>
+        <div class="prog"><span id="progT">0 / 3</span><span class="bar"><i id="progB" style="width:0"></i></span></div>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <label class="mode"><input type="checkbox" id="demo"> 展示模式（不需到現場）</label>
+        <a href="howto.html" class="btn ghost sm">怎麼玩？</a>
+      </div>
+      <div class="demo-note" id="demoNote" hidden>展示模式開啟中：按「我到了，蓋章」會直接蓋章，用於室內簡報。正式活動須到現場由 GPS 確認。</div>
+    </div>
+  </section>
+  <div class="layout">
+    <div class="card" id="stList"></div>
+    <div id="mapbox"></div>
+  </div>
+  <section class="card reward locked" id="reward"></section>
+  <p class="tiny">集章紀錄只存在這支手機的瀏覽器中，清除瀏覽資料或改用其他瀏覽器會看不到。示範版的限量序號由手機自行產生；正式版將由伺服器統一發號，並由服務人員掃碼核銷，以確保限量與不重複兌換。<button type="button" id="reset" style="border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0">清除我的集章紀錄</button></p>
+</main>
+<div class="pop" id="pop" hidden><div class="in"><span class="ripple"></span><div class="big" id="popStamp"></div><h3 id="popT"></h3><p id="popD" class="muted"></p><button class="btn" type="button" id="popOk">收進集章冊</button></div></div>
+<div class="modal" id="far" hidden><div class="box"><h3 id="farT">還沒到喔</h3><p id="farD" class="muted"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" id="farNav" target="_blank" rel="noopener">導航過去</a><button class="btn ghost" type="button" data-close>知道了</button></div></div></div>
+<div id="site-foot"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data/canals.js"></script>
+<script src="data/stations.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/stamps.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), esc=SITE.esc;
+const SEG=window.STATIONS, ST=SEG.stations;
+const KEY='lgbr.stamps.v1', MKEY='lgbr.demo';
+let got=SITE.store.get(KEY,{}), demo=!!SITE.store.get(MKEY,false), me=null, lastNew=null;
+$('#segTitle').textContent=SEG.title; $('#segLead').textContent=SEG.lead;
+$('#demo').checked=demo; $('#demoNote').hidden=!demo;
+$('#demo').onchange=e=>{ demo=e.target.checked; SITE.store.set(MKEY,demo); $('#demoNote').hidden=!demo; SITE.toast(demo?'已開啟展示模式':'已關閉展示模式'); };
+
+function stamp(st,o){ return STAMP.svg(Object.assign({seg:SEG.seg,limit:SEG.limit},st),o); }
+function finalSt(){ return {short:'第一段完成',motif:'ribbon',ink:'#b3322a',seed:11,rot:-4,seg:SEG.seg,limit:SEG.limit}; }
+function count(){ return ST.filter(s=>got[s.id]).length; }
+function render(){
+  const n=count();
+  $('#progT').textContent=n+' / '+ST.length; $('#progB').style.width=(n/ST.length*100)+'%';
+  $('#slots').innerHTML=ST.map((s,i)=>got[s.id]
+    ? '<div class="slot'+(lastNew===s.id?' new':'')+'" title="'+esc(s.name)+'">'+stamp(s,{serial:got[s.id].serial})+'</div>'
+    : '<div class="slot empty"><b>'+(i+1)+'</b>'+esc(s.short)+'</div>').join('');
+  $('#stList').innerHTML=ST.map((s,i)=>{
+    const g=got[s.id];
+    const d=me?Math.round(SITE.dist(me,[s.lat,s.lng])):null;
+    return '<div class="st'+(g?' done':'')+'"><div class="mini'+(g?'':' off')+'">'+stamp(s,g?{serial:g.serial}:{})+'</div><div>'+
+      '<div class="en">STOP '+(i+1)+'．'+esc(s.en)+'</div><h3>'+esc(s.name)+'</h3>'+
+      '<p>'+esc(s.story)+'</p>'+
+      (s.see?'<p style="margin-top:-2px"><b style="color:var(--ink)">現場看點：</b>'+esc(s.see)+'</p>':'')+
+      '<div class="dist">'+(g?'<span class="got">已於 '+new Date(g.t).toLocaleDateString('zh-TW')+' 蓋章'+(g.demo?'（展示模式）':'')+'</span>':(d!=null?'距離你約 <b>'+(d>=1000?(d/1000).toFixed(1)+' 公里':d+' 公尺')+'</b>，抵達 '+s.radius+' 公尺內即可蓋章':'抵達 '+s.radius+' 公尺範圍內即可蓋章'))+(s.mrt?'．'+esc(s.mrt):'')+'</div>'+
+      '<div class="acts">'+(g?'':'<button class="btn sm" type="button" data-stamp="'+s.id+'">我到了，蓋章</button>')+
+      '<a class="btn ghost sm" href="'+SITE.nav(s.lat,s.lng)+'" target="_blank" rel="noopener">導航</a>'+
+      '<a class="btn ghost sm" href="'+SITE.sv(s.lat,s.lng)+'" target="_blank" rel="noopener">看街景</a></div></div></div>';
+  }).join('');
+  renderReward(); syncMarkers();
+}
+function renderReward(){
+  const n=count(), all=n===ST.length, r=$('#reward');
+  r.classList.toggle('locked',!all);
+  const fin=SITE.store.get(KEY+'.final',null);
+  r.innerHTML='<div class="art"><div class="frame"><img src="assets/art/ishikawa_watercolour.jpg" alt="限量繪畫紀念品示意"><span class="no">'+(all&&fin?'LIMITED No. '+String(fin.serial).padStart(3,'0')+' / '+SEG.limit:'LIMITED EDITION / '+SEG.limit)+'</span></div></div>'+
+    '<div class="info"><div class="kicker">集滿兌換</div><h2 style="font-size:24px;margin:6px 0 8px">'+(all?'恭喜完成藍飄帶第一段':'集滿三枚，兌換限量繪畫紀念品')+'</h2>'+
+    (all
+      ? '<div style="width:120px;margin:4px 0 8px">'+STAMP.svg(finalSt(),{serial:fin?fin.serial:1})+'</div><p>請在活動期間至瑠公管理處服務台出示本畫面與兌換碼，領取限量繪畫紀念品一份。</p><div class="code">'+esc(fin?fin.code:'')+'</div><p class="tiny">示範版兌換碼僅供展示，不能實際兌換。</p>'
+      : '<p>紀念品將以瑠公管理處歷年繪畫比賽的優秀作品製作成限量版畫與明信片，每份附編號。</p><div class="lockmsg">🔒 還差 '+(ST.length-n)+' 枚即可解鎖</div><p class="tiny">示意畫作：石川欽一郎〈絹本水彩〉（公有領域）。正式版將使用取得授權的比賽得獎作品。</p>')+
+    '<p style="margin-top:12px"><a class="btn ghost sm" href="howto.html#gift">看紀念品介紹</a></p></div>';
+}
+function serial(){ return 1+Math.floor(Math.random()*SEG.limit); }
+function code(){ const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s='LG-'; for(let i=0;i<8;i++){ s+=c[Math.floor(Math.random()*c.length)]; if(i===3) s+='-'; } return s; }
+function grant(s, acc){
+  got[s.id]={t:Date.now(), serial:serial(), demo:demo, acc:acc||null};
+  if(count()===ST.length && !SITE.store.get(KEY+'.final',null)) SITE.store.set(KEY+'.final',{serial:serial(), code:code(), t:Date.now()});
+  SITE.store.set(KEY,got); lastNew=s.id;
+  $('#popStamp').innerHTML=stamp(s,{serial:got[s.id].serial});
+  $('#popT').textContent='蓋章成功！';
+  $('#popD').textContent=s.name+'．限量 No. '+String(got[s.id].serial).padStart(3,'0')+' / '+SEG.limit+(count()===ST.length?'　第一段全部完成！':'');
+  const p=$('#pop'); p.hidden=false; const rp=p.querySelector('.ripple'); rp.style.animation='none'; void rp.offsetWidth; rp.style.animation='';
+  if(navigator.vibrate) try{ navigator.vibrate([30,40,60]); }catch(e){}
+}
+$('#popOk').onclick=()=>{ $('#pop').hidden=true; render(); setTimeout(()=>{ lastNew=null; },900); if(count()===ST.length) $('#reward').scrollIntoView({behavior:'smooth',block:'center'}); };
+function tryStamp(id, btn){
+  const s=ST.find(x=>x.id===id); if(!s) return;
+  if(demo){ grant(s); return; }
+  if(!navigator.geolocation){ SITE.toast('這支手機的瀏覽器不支援定位'); return; }
+  if(btn){ btn.disabled=true; btn.textContent='確認位置中…'; }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    if(btn){ btn.disabled=false; btn.textContent='我到了，蓋章'; }
+    me=[pos.coords.latitude,pos.coords.longitude]; const acc=pos.coords.accuracy;
+    const d=SITE.dist(me,[s.lat,s.lng]);
+    if(acc>150){ showFar(s,d,'定位精度不足（誤差約 '+Math.round(acc)+' 公尺），請到較空曠處或開啟手機的精確位置後再試一次。'); render(); return; }
+    if(d - Math.min(acc,40) <= s.radius){ grant(s, Math.round(acc)); }
+    else { showFar(s,d); render(); }
+  }, err=>{
+    if(btn){ btn.disabled=false; btn.textContent='我到了，蓋章'; }
+    SITE.toast(err.code===1?'需要允許瀏覽器取得位置才能蓋章':'暫時無法取得位置，請稍後再試');
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:5000});
+}
+function showFar(s,d,msg){
+  $('#farT').textContent=msg?'再試一次':'還沒到喔';
+  $('#farD').textContent=msg||('你距離「'+s.name+'」約 '+(d>=1000?(d/1000).toFixed(1)+' 公里':Math.round(d)+' 公尺')+'，走到 '+s.radius+' 公尺範圍內就能蓋章。');
+  $('#farNav').href=SITE.nav(s.lat,s.lng); $('#far').hidden=false;
+}
+$('#far').addEventListener('click',e=>{ if(e.target.id==='far'||e.target.closest('[data-close]')) $('#far').hidden=true; });
+$('#stList').addEventListener('click',e=>{ const b=e.target.closest('[data-stamp]'); if(b) tryStamp(b.dataset.stamp,b); });
+$('#reset').onclick=()=>{ if(!confirm('確定清除這支手機上的集章紀錄？')) return; got={}; SITE.store.set(KEY,got); SITE.store.set(KEY+'.final',null); render(); SITE.toast('已清除'); };
+
+/* 地圖 */
+const map=L.map('mapbox',{zoomControl:true,scrollWheelZoom:false}).setView([ST[0].lat,ST[0].lng],15);
+L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,attribution:'國土測繪中心'}).addTo(map);
+const rc=L.canvas({padding:.3});
+(window.CANALS?CANALS.features:[]).forEach(f=>{ if(f.geometry.type!=='LineString') return; L.polyline(f.geometry.coordinates.map(c=>[c[1],c[0]]),{renderer:rc,color:'#3d8fd6',weight:f.properties.w>=3?3.5:2,opacity:.55,interactive:false}).addTo(map); });
+const mk={};
+function icon(s,i){ const g=got[s.id]; return L.divIcon({className:'',iconSize:[38,38],iconAnchor:[19,19],html:'<div style="width:38px;height:38px;border-radius:50%;background:'+(g?s.ink:'#fff')+';border:3px solid '+s.ink+';color:'+(g?'#fff':s.ink)+';display:flex;align-items:center;justify-content:center;font:700 16px/1 var(--serif);box-shadow:0 2px 6px rgba(0,0,0,.25)">'+(g?'✓':(i+1))+'</div>'}); }
+ST.forEach((s,i)=>{ L.circle([s.lat,s.lng],{radius:s.radius,color:s.ink,weight:1,fillOpacity:.08,interactive:false}).addTo(map); mk[s.id]=L.marker([s.lat,s.lng],{icon:icon(s,i),title:s.name}).addTo(map).bindPopup('<b>'+esc(s.name)+'</b><br><a href="'+SITE.sv(s.lat,s.lng)+'" target="_blank" rel="noopener">看街景</a>　<a href="'+SITE.nav(s.lat,s.lng)+'" target="_blank" rel="noopener">導航</a>'); });
+const fitAll=()=>{ map.invalidateSize(); map.fitBounds(L.latLngBounds(ST.map(s=>[s.lat,s.lng])).pad(.25)); };
+fitAll(); setTimeout(fitAll,400); window.addEventListener('load',fitAll);
+let meMk=null;
+function syncMarkers(){ ST.forEach((s,i)=>mk[s.id]&&mk[s.id].setIcon(icon(s,i))); if(me){ if(!meMk) meMk=L.circleMarker(me,{radius:7,color:'#fff',weight:2.5,fillColor:'#1a73e8',fillOpacity:1}).addTo(map); else meMk.setLatLng(me); } }
+// 背景取一次位置以顯示距離（不強迫）
+if(navigator.geolocation && navigator.permissions && navigator.permissions.query){
+  navigator.permissions.query({name:'geolocation'}).then(p=>{ if(p.state==='granted') navigator.geolocation.getCurrentPosition(pos=>{ me=[pos.coords.latitude,pos.coords.longitude]; render(); },()=>{},{maximumAge:60000,timeout:10000}); }).catch(()=>{});
+}
+render();
+})();
+</script>
+</body>
+</html>
