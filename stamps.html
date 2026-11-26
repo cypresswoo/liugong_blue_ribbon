@@ -100,12 +100,15 @@
 </main>
 <div class="pop" id="pop" hidden><div class="in"><span class="ripple"></span><div class="big" id="popStamp"></div><h3 id="popT"></h3><p id="popD" class="muted"></p><button class="btn" type="button" id="popOk">收進集章冊</button></div></div>
 <div class="modal" id="far" hidden><div class="box"><h3 id="farT">還沒到喔</h3><p id="farD" class="muted"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" id="farNav" target="_blank" rel="noopener">導航過去</a><button class="btn ghost" type="button" data-close>知道了</button></div></div></div>
+<div class="modal" id="cmpModal" hidden><div class="box" style="max-width:720px;text-align:left;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 id="cmpT" style="margin:0"></h3><button class="btn ghost sm" type="button" data-close>關閉</button></div><div id="cmpM"></div></div></div>
 <div id="site-foot"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data/canals.js"></script>
 <script src="data/stations.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/stamps.js"></script>
+<script src="data/compare.js"></script>
+<script src="assets/compare.js"></script>
 <script>
 (function(){
 'use strict';
@@ -136,7 +139,7 @@ function render(){
       '<div class="dist">'+(g?'<span class="got">已於 '+new Date(g.t).toLocaleDateString('zh-TW')+' 蓋章'+(g.demo?'（展示模式）':'')+'</span>':(d!=null?'距離你約 <b>'+(d>=1000?(d/1000).toFixed(1)+' 公里':d+' 公尺')+'</b>，抵達 '+s.radius+' 公尺內即可蓋章':'抵達 '+s.radius+' 公尺範圍內即可蓋章'))+(s.mrt?'．'+esc(s.mrt):'')+'</div>'+
       '<div class="acts">'+(g?'':'<button class="btn sm" type="button" data-stamp="'+s.id+'">我到了，蓋章</button>')+
       '<a class="btn ghost sm" href="'+SITE.nav(s.lat,s.lng)+'" target="_blank" rel="noopener">導航</a>'+
-      '<a class="btn ghost sm" href="'+SITE.sv(s.lat,s.lng)+'" target="_blank" rel="noopener">看街景</a></div></div></div>';
+      '<a class="btn ghost sm" href="'+SITE.sv(s.lat,s.lng)+'" target="_blank" rel="noopener">看街景</a>'+(s.compareId?'<button class="btn ghost sm" type="button" data-cmp="'+s.compareId+'">今昔對照</button>':'')+'</div></div></div>';
   }).join('');
   renderReward(); syncMarkers();
 }
@@ -187,7 +190,8 @@ function showFar(s,d,msg){
   $('#farNav').href=SITE.nav(s.lat,s.lng); $('#far').hidden=false;
 }
 $('#far').addEventListener('click',e=>{ if(e.target.id==='far'||e.target.closest('[data-close]')) $('#far').hidden=true; });
-$('#stList').addEventListener('click',e=>{ const b=e.target.closest('[data-stamp]'); if(b) tryStamp(b.dataset.stamp,b); });
+$('#stList').addEventListener('click',e=>{ const b=e.target.closest('[data-stamp]'); if(b) tryStamp(b.dataset.stamp,b); const c=e.target.closest('[data-cmp]'); if(c){ const d=(window.COMPARES||[]).find(x=>x.id===c.dataset.cmp); if(d){ $('#cmpT').textContent=d.title; COMPARE.mount($('#cmpM'),{past:d.past,now:d.now,ratio:d.ratio}); $('#cmpModal').hidden=false; } } });
+$('#cmpModal').addEventListener('click',e=>{ if(e.target.id==='cmpModal'||e.target.closest('[data-close]')) $('#cmpModal').hidden=true; });
 $('#reset').onclick=()=>{ if(!confirm('確定清除這支手機上的集章紀錄？')) return; got={}; SITE.store.set(KEY,got); SITE.store.set(KEY+'.final',null); render(); SITE.toast('已清除'); };
 
 /* 地圖 */

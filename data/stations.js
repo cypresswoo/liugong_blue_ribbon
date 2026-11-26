@@ -6,7 +6,7 @@ window.STATIONS = {
   limit: 300,
   stations: [
     { id: 'ntu-gate', name: '臺大校門．瑠公圳原址碑', short: '臺大校門', en: 'NTU Main Gate · Liugong Canal Site Stele',
-      lat: 25.016900, lng: 121.533810, radius: 60, motif: 'palm', ink: '#1f4f8f', seed: 3, rot: -6,
+      lat: 25.016900, lng: 121.533810, radius: 60, compareId: 'lm06', motif: 'palm', ink: '#1f4f8f', seed: 3, rot: -6,
       mrt: '捷運公館站 3 號出口步行約 3 分鐘',
       story: '1983 年，臺北市文獻會在臺大校門旁的新生南路人行道立下「瑠公圳原址」碑。後來學者比對日治古地圖，認為這裡流過的其實是更早開鑿的霧裡薛圳；1907 年霧裡薛圳併入瑠公圳體系，兩種說法都有來由。',
       see: '1931 年建造的臺大校門（市定古蹟），以及校門旁的原址碑。新生南路人行道上的水渠意象屬日治時期的排水溝（堀川），不是瑠公圳。' },

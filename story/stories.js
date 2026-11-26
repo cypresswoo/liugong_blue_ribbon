@@ -12,6 +12,7 @@ window.STORY = {
       canals: ['大坪林圳 幹線', '大坪林圳 東幹線', '大坪林圳 西幹線', '大坪林圳 引水石硐', '大坪林圳 大坪林隧道'],
       photos: [
         { file: 'photos/s1_shikong_tunnel.jpg', caption: '新店開天宮下方的引水石硿，岩壁上仍可見人工開鑿的痕跡（現況）', credit: '林高志．Wikimedia Commons', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:%E7%91%A0%E5%85%AC%E5%9C%B3%E5%BC%95%E6%B0%B4%E7%9F%B3%E7%A1%BF112805.jpg', year: '現況' },
+        { file: 'photos/xk_shikong_tunnel_now.jpg', caption: '引水石硿內部，燈光照出岩壁上的鑿痕', credit: '《循圳尋城》網站（提供者與授權待確認）', year: '現況' },
         { file: 'photos/s1_qingtan_weir_2023.jpg', caption: '新店溪青潭堰，大坪林圳的取水口在其北側（2023）', credit: 'Taiwankengo．Wikimedia Commons', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:2023_Qingtan_Weir_J1.jpg', year: '2023' }
       ],
       text: [
@@ -22,7 +23,7 @@ window.STORY = {
       sources: [ { t: '維基百科：大坪林圳', u: 'https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%9C%B3' }, { t: '維基百科：郭錫瑠', u: 'https://zh.wikipedia.org/wiki/%E9%83%AD%E9%8C%AB%E7%91%A0' } ]
     },
     {
-      id: 'bitan', short: '碧潭取水口', title: '碧潭邊的水門',
+      id: 'bitan', short: '碧潭取水口', title: '碧潭邊的水門', compareId: 'lm05',
       place: '新店．瑠公圳取水口', era: '1773 年遷至碧潭',
       center: [121.5378, 24.9598], zoom: 16, pitch: 58, bearing: 18, pin: [121.536969, 24.958632],
       overlay: { id: 'liugong_1939', opacity: 0.75 },
@@ -40,7 +41,7 @@ window.STORY = {
       sources: [ { t: '維基百科：瑠公圳', u: 'https://zh.wikipedia.org/wiki/%E7%91%A0%E5%85%AC%E5%9C%B3' }, { t: 'Commons：Liugongjun.jpg', u: 'https://commons.wikimedia.org/wiki/File:Liugongjun.jpg' } ]
     },
     {
-      id: 'jingmei', short: '景美梘尾', title: '木梘的尾巴，叫做景美',
+      id: 'jingmei', short: '景美梘尾', title: '木梘的尾巴，叫做景美', compareId: 'jingmei',
       place: '景美．瑠公圳跨越景美溪處', era: '1908 年改建水泥水橋',
       center: [121.5411, 24.9886], zoom: 16.4, pitch: 56, bearing: -15, pin: [121.541083, 24.987863],
       overlay: { id: 'JM20K_1921', opacity: 0.72 },
@@ -58,7 +59,7 @@ window.STORY = {
       sources: [ { t: '維基百科：景美區', u: 'https://zh.wikipedia.org/wiki/%E6%99%AF%E7%BE%8E%E5%8D%80' }, { t: '《臺灣寫真帖》（1908）', u: 'https://dl.ndl.go.jp/pid/992907/1/34' } ]
     },
     {
-      id: 'gongguan', short: '公館臺大', title: '校園裡重現的水路',
+      id: 'gongguan', short: '公館臺大', title: '校園裡重現的水路', compareId: 'lm06',
       place: '公館．臺大瑠公圳水源池', era: '2003 年復育',
       center: [121.5378, 25.0178], zoom: 15.7, pitch: 55, bearing: 12, pin: [121.539731, 25.016057],
       overlay: { id: 'liugong_1957', opacity: 0.72 },

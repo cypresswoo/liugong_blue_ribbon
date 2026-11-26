@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="robots" content="noindex">
+<title>今昔對照｜瑠公藍飄帶</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173f6b'/%3E%3Cpath d='M5 25c6-8 11 3 17-4s10-8 13-5' stroke='%237cc0f5' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{padding:40px 0 8px}
+.hero h1{font-size:clamp(28px,4.4vw,40px);margin:8px 0 8px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.jump a{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:4px 14px;font-size:14px;color:var(--ink2);text-decoration:none}
+.jump a:hover{border-color:var(--blue);color:var(--blue)}
+.pairs{display:grid;gap:34px;margin:26px 0 60px}
+.pair{padding:22px 22px 20px;scroll-margin-top:90px}
+.pair .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.pair .code{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.pair h2{font-size:clamp(20px,2.8vw,26px)}
+.pair .place{font-size:13.5px;color:var(--mute);margin-bottom:14px}
+.pair .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.pair p{margin:0 0 12px;color:var(--ink2)}
+.pair .acts{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:12.5px;color:var(--mute);background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;margin-top:10px}
+@media (max-width:860px){.pair .grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.pair{padding:16px 14px}}
+</style>
+</head>
+<body data-page="compare.html">
+<div id="site-top"></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">今昔對照</div>
+    <h1>同一條水路，兩個時代</h1>
+    <p class="lead">拖曳照片中間的圓鈕，對照水圳過去與現在的樣子；也可以切換成並排檢視。</p>
+    <div class="jump" id="jump"></div>
+  </section>
+  <div class="pairs" id="pairs"></div>
+</main>
+<div id="site-foot"></div>
+<script src="data/compare.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/compare.js"></script>
+<script>
+(function(){
+const esc=SITE.esc, C=window.COMPARES||[];
+document.getElementById('jump').innerHTML=C.map(c=>'<a href="#'+c.id+'">'+esc(c.code)+'．'+esc(c.title.split('：')[0])+'</a>').join('');
+document.getElementById('pairs').innerHTML=C.map(c=>'<article class="card pair" id="'+c.id+'"><div class="hd"><span class="code">'+esc(c.code)+'</span><h2>'+esc(c.title)+'</h2></div><div class="place">'+esc(c.place)+'</div>'+
+  '<div class="grid2"><div class="cmpbox" data-id="'+c.id+'"></div><div><p>'+esc(c.text)+'</p><div class="acts"><a class="btn sm" href="'+SITE.sv(c.lat,c.lng)+'" target="_blank" rel="noopener">看現場街景</a><a class="btn ghost sm" href="map.html#z=17&ll='+c.lat.toFixed(5)+','+c.lng.toFixed(5)+'">在水系圖中查看</a></div>'+
+  (/待確認/.test(c.past.credit+c.now.credit)?'<div class="note">本組照片的提供者與授權尚待確認，正式公開前須補齊。</div>':'')+'</div></div></article>').join('');
+document.querySelectorAll('.cmpbox').forEach(el=>{ const c=C.find(x=>x.id===el.dataset.id); COMPARE.mount(el,{past:c.past,now:c.now,ratio:c.ratio}); });
+if(location.hash){ const t=document.querySelector(location.hash); if(t) setTimeout(()=>t.scrollIntoView(),50); }
+})();
+</script>
+</body>
+</html>

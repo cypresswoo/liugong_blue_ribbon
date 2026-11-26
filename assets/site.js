@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#173f6b"/><path d="M5 25c6-8 11 3 17-4s10-8 13-5" stroke="#7cc0f5" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M5 31c6-6 11 2 17-3s10-6 13-4" stroke="#3d8fd6" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
-const PAGES = [['index.html','首頁'],['story/index.html','老照片故事'],['tours.html','水圳遊程'],['stamps.html','藍飄帶集章'],['howto.html','玩法說明'],['map.html','水系圖']];
+const PAGES = [['index.html','首頁'],['story/index.html','老照片故事'],['compare.html','今昔對照'],['tours.html','水圳遊程'],['stamps.html','藍飄帶集章'],['howto.html','玩法說明'],['map.html','水系圖']];
 const root = document.body.dataset.root || '';
 const here = document.body.dataset.page || '';
 const top = document.getElementById('site-top');

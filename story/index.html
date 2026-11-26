@@ -53,6 +53,9 @@ figure .badge{position:absolute;left:10px;top:10px;background:rgba(36,32,27,.72)
 .body h2{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.35;margin:4px 0 2px;color:var(--blue)}
 .body .meta{font-size:13px;color:var(--mute);margin-bottom:10px}
 .body p{margin:0 0 10px;text-align:justify}
+.cmpsec{margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.cmph{font-family:var(--serif);font-weight:700;color:var(--blue);font-size:16px;margin-bottom:8px}
+.cmpsec .more{display:inline-block;font-size:13px;margin-top:6px;color:var(--blue2)}
 .body .src{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:12px;line-height:1.6}
 .body .src a{color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
@@ -112,6 +115,8 @@ figure .badge{position:absolute;left:10px;top:10px;background:rgba(36,32,27,.72)
 <script src="../data/canals.js"></script>
 <script src="../data/layers.js"></script>
 <script src="stories.js"></script>
+<script src="../data/compare.js"></script>
+<script src="../assets/compare.js"></script>
 <script>
 (function(){
 'use strict';
@@ -207,15 +212,19 @@ function go(i, instant){
   $('#dots').querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i));
   try{ history.replaceState(null,'','#'+c.id); }catch(e){}
 }
+function cmpOf(c){ return c.compareId && (window.COMPARES||[]).find(x=>x.id===c.compareId); }
 function render(c){
   photoIdx=0; renderPhoto(c);
   const pin=c.sv||[ (c.pin||c.center)[1], (c.pin||c.center)[0] ];
+  const cm=cmpOf(c);
   $('#body').innerHTML='<div class="num">'+String(idx+1).padStart(2,'0')+' / '+String(CH.length).padStart(2,'0')+'</div>'+
     '<h2>'+esc(c.title)+'</h2><div class="meta">'+esc(c.place||'')+(c.era?'．'+esc(c.era):'')+'</div>'+
     (c.text||[]).map(p=>'<p>'+esc(p)+'</p>').join('')+
+    (cmpOf(c)?'<div class="cmpsec"><div class="cmph">今昔對照．'+esc(cmpOf(c).title)+'</div><div id="cmpbox"></div><a class="more" href="../compare.html#'+cmpOf(c).id+'">看全部今昔對照 →</a></div>':'')+
     '<div class="acts"><a class="pri" href="'+svLink(pin[0],pin[1])+'" target="_blank" rel="noopener">看現場街景</a>'+
     '<a href="../map.html#z=17&ll='+pin[0].toFixed(5)+','+pin[1].toFixed(5)+(c.overlay?'&o='+encodeURIComponent(c.overlay.id)+'&op=70':'')+'">在水系圖中查看</a></div>'+
     ((c.sources&&c.sources.length)?'<div class="src">文案參考：'+c.sources.map(s=>'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>').join('、')+'</div>':'');
+  if(cm){ const fix=o=>Object.assign({},o,{src:'../'+o.src}); COMPARE.mount($('#cmpbox'),{past:fix(cm.past),now:fix(cm.now),ratio:cm.ratio}); }
 }
 function renderPhoto(c){
   stopAnim();
